@@ -108,7 +108,7 @@ const kit = [
   ['avatar.png','Profile picture', '400 × 400'],
   ['banner.jpg','Clan banner', '1500 × 650'],
   ['tcz.svg','TCZ wordmark', 'SVG'],
-  ['full-name.svg','Full name', 'SVG']
+  ['tcz-mono.svg','TCZ monochrome', 'SVG']
 ];
 const panels = {
   kit() {
