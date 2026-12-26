@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#110f28">
-  <title>TCZ • Call of Duty Clan</title>
-  <meta name="description" content="TCZ. A Call of Duty clan with one shared brain cell. Meet the squad, test your reaction time and find the nine hidden eggs.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/lgbxng/tcz-pages/main/kit/banner.jpg">
-  <meta property="og:title" content="TCZ • Call of Duty Clan">
-  <meta property="og:description" content="One shared brain cell. Nine hidden eggs. Think you’re fast enough for TCZ tryouts?">
-  <link rel="icon" href="kit/avatar.png">
+  <title>TCZ • Three Founders. One Brain Cell.</title>
+  <meta name="description" content="TCZ. Three founders playing whatever we fancy. Meet the trio, test your reaction time and find the twelve hidden eggs.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/lgbxng/tcz-pages/main/kit/founders.jpg">
+  <meta property="og:title" content="TCZ • Three Founders. One Brain Cell.">
+  <meta property="og:description" content="One shared brain cell. Twelve hidden eggs. Think you’re fast enough for TCZ tryouts?">
+  <link rel="icon" href="pad.svg">
   <link rel="preload" href="jersey-10.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="lobby.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="lobby.js"></script>
+  <link rel="preload" href="ops/outpost.webp" as="image">
+  <link rel="stylesheet" href="lobby.css">
+  <link rel="stylesheet" href="operators.css">
+  <script defer src="core.js"></script>
+  <script defer src="operators.js"></script>
 </head>
 <body>
   <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -38,27 +40,22 @@
       <button class="brand" aria-label="TCZ controller" id="brand"><img src="pad.svg" alt="">TCZ</button>
       <nav aria-label="Clan">
         <a href="index.html" aria-current="page">Lobby</a>
-        <button data-panel="squad">Squad</button>
+        <button data-panel="founders">Founders</button>
         <button data-panel="stats">Clan Stats</button>
         <button data-panel="shame">Hall of Shame</button>
       </nav>
       <div class="tools">
         <button id="sound" aria-label="Sound effects" title="Toggle sound effects" aria-pressed="false"><svg aria-hidden="true"><use href="#audio"/></svg></button>
-        <button class="count" data-panel="eggs" aria-label="Easter egg collection"><svg aria-hidden="true"><use href="#egg"/></svg><span id="score">0/9</span></button>
+        <button class="count" data-panel="eggs" aria-label="Easter egg collection"><svg aria-hidden="true"><use href="#egg"/></svg><span id="score">0/12</span></button>
       </div>
     </div>
   </header>
   <main>
-    <div class="scene">
-      <img src="lobby.webp" class="landscape" alt="A tiny knight wearing a headset plays on a clifftop at sunset.">
-      <button id="knight" class="secret" aria-label="Talk to the knight"></button>
-      <button id="drink" class="secret" aria-label="Inspect the soda"></button>
-      <button id="sun" class="secret" aria-label="Touch the sun"></button>
-      <div id="sparks" aria-hidden="true"></div>
-    </div>
+    <div class="outpost" aria-hidden="true"></div>
+    <div id="sparks" aria-hidden="true"></div>
     <section class="intro">
-      <h1><img src="kit/tcz.svg" alt="TCZ"><span>Call of Duty Clan</span></h1>
-      <p>One brain cell. Shared across the squad.</p>
+      <h1><button id="lights" aria-pressed="false" aria-label="TCZ night mode"><img src="kit/tcz.svg" alt="TCZ"></button><span>Three Founders</span></h1>
+      <p>We play whatever we fancy. Badly.</p>
       <div class="actions">
         <button class="big gold" data-panel="apply">
           <svg aria-hidden="true" viewBox="0 0 16 18"><path fill="currentColor" fill-rule="evenodd" d="M1 2h3V0h8v2h3v16H1zM6 2v2h4V2zM4 7v2h8V7zm0 4v2h6v-2z"/></svg>Apply to Join
@@ -68,6 +65,11 @@
         </button>
       </div>
     </section>
+    <section class="lineup" aria-label="Pick a founder">
+      <div class="banter" aria-hidden="true"></div>
+      <div class="formation"></div>
+      <button class="select-title" data-panel="founders">Pick a founder</button>
+    </section>
   </main>
   <footer>
     <div class="bar">
@@ -75,6 +77,10 @@
         <span><i></i>Server Online</span>
         <button id="ping"><svg viewBox="0 0 19 15" aria-hidden="true"><path fill="#65eaa1" d="M0 11h3v4H0zm5-4h3v8H5zm5-3h3v11h-3zm5-4h3v15h-3z"/></svg><span>69 ms</span></button>
       </div>
+      <button id="dice" aria-label="What are we playing?">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 0h12v2h2v12h-2v2H2v-2H0V2h2zM3 3v3h3V3zm7 0v3h3V3zM3 10v3h3v-3zm7 0v3h3v-3zM7 7v2h2V7z"/></svg>
+        <span>What are we playing?</span>
+      </button>
       <div class="life">
         <button data-panel="patch">Patch Notes</button>
         <button id="health" aria-label="Three lives"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></button>
@@ -84,13 +90,13 @@
   <template id="application">
     <form id="enlist" autocomplete="off">
       <div class="letterhead">
-        <img src="kit/crest.webp" alt="">
+        <img src="pad.svg" alt="">
         <div><strong>TCZ</strong><small>Personnel Directorate</small></div>
         <small>Form 04-B<br>Rev. 02</small>
       </div>
-      <h3>Application for enlistment</h3>
-      <p>One vacancy · Call of Duty · Fourth squad member</p>
-      <label>01 &nbsp; Operator callsign
+      <h3>Application for membership</h3>
+      <p>Party membership only. Founder positions are permanently closed.</p>
+      <label>01 &nbsp; Player name
         <input id="callsign" type="text" maxlength="24" required pattern=".*\S.*" placeholder="In-game alias only">
       </label>
       <label>02 &nbsp; Preferred assignment
@@ -102,17 +108,17 @@
           <option value="comms">Voice chat quality assurance</option>
         </select>
       </label>
-      <label>03 &nbsp; You are the last alive in Search &amp; Destroy. The bomb is planted. What is your first action?
+      <label>03 &nbsp; The three founders are out. Each is shouting different instructions. What do you do?
         <select id="response" required>
           <option value="">Select a response</option>
-          <option value="defuse">Clear the site and defuse</option>
-          <option value="clip">Attempt a 360 for the final killcam</option>
+          <option value="defuse">Complete the objective</option>
+          <option value="clip">Attempt a 360 for the group chat</option>
           <option value="mute">Mute the three deceased advisers</option>
-          <option value="save">Protect my K/D until the timer expires</option>
+          <option value="save">Disconnect and blame the router</option>
         </select>
       </label>
       <label class="pledge"><input type="checkbox" required>
-        I understand that “he’s one shot” constitutes a formal statement of fact.
+        I understand that “one last game” is a legally binding four-hour commitment.
       </label>
       <button class="official" type="submit">Submit for review</button>
       <small class="notice">Mock application. Your answers stay on this screen and are never sent or saved.</small>
@@ -120,7 +126,7 @@
   </template>
   <template id="ruling">
     <div class="letterhead">
-      <img src="kit/crest.webp" alt="">
+      <img src="pad.svg" alt="">
       <div><strong>TCZ</strong><small>Personnel Directorate</small></div>
       <small>Ref. 04-B<br>Final notice</small>
     </div>

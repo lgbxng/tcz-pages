@@ -4,25 +4,23 @@ const $ = selector => document.querySelector(selector);
 const dialog = $('dialog');
 const content = $('#content');
 
-const squad = [
-  ['Camping is skill', 'Holds the same angle for six rounds. Has applied to the council for a parking permit.'],
-  ['Anne Flank', 'Takes the scenic route to B. Occasionally arrives during the same match.'],
-  ['Captain Tug', 'Party leader. Insists everyone ready up, then spends eleven minutes tuning a foregrip.']
-];
 const shame = [
-  ['01', squad[0][0], 'Finished a game of Hardpoint with 42 kills and zero seconds on the point. Requested a medal.'],
-  ['02', squad[1][0], 'Got behind the entire enemy team. They had already switched spawns.'],
-  ['03', squad[2][0], 'Called in a UAV to find the last man. It was a private match. He was alone.']
+  ['01', 'Captain Tug', 'Paused a private match to deliver feedback on the way Anne said “left”.'],
+  ['02', 'Anne Flank', 'Challenged a bloke to a 1v1. He was on our team. We lost him to another clan.'],
+  ['03', 'Camping is skill', 'Went 41–2 on Monday. Spent Tuesday to Saturday trying to land a quad bike on a roof.']
 ];
 const eggs = {
-  knight: ['Sir Mute', 'The knight is trying to say something.'],
-  drink: ['Gamer juice', 'He left his drink unattended.'],
-  sun: ['Night shift', 'Find the biggest light switch in the valley.'],
+  veto: ['Motion carried', 'Reject the game night suggestion three times.'],
+  drink: ['Gamer juice', 'Order a drink in Anne’s loadout.'],
+  sun: ['Night shift', 'Tap the TCZ wordmark to turn out the lights.'],
   brand: ['Free loot', 'Who brought a spare controller?'],
   ping: ['Lag switch', 'Double-check your ping.'],
   health: ['Respawn pending', 'Run out of lives.'],
   falseStart: ['Premature celebration', 'Ready up. Ignore the instructions.'],
   anthem: ['TCZ Radio', 'Inspect the stamp on your application decision.'],
+  board: ['Hostile takeover', 'Suggest a change to the Captain.'],
+  brawl: ['Barred for life', 'Let Anne settle the matter outside.'],
+  duck: ['Rest day', 'Find the duck and put it to work.'],
   code: ['Cheat detected', 'Try the classic cheat code on the pad below.']
 };
 const total = Object.keys(eggs).length;
@@ -91,6 +89,7 @@ function discover(id, message) {
 }
 
 function panel(title, html, official = false) {
+  dialog.classList.remove('selection');
   dialog.classList.toggle('paper', official);
   $('#toast').textContent = '';
   $('#heading').textContent = title;
@@ -103,9 +102,8 @@ const rows = data => data.map(([a,b]) => '<div class="row">' + a + '<span>' + b 
 const record = () => best ? best + ' ms' : 'Unranked';
 
 const kit = [
-  ['crest.webp','Transparent crest', '768 × 768'],
-  ['avatar.png','Profile picture', '400 × 400'],
-  ['banner.jpg','Clan banner', '1500 × 650'],
+  ['trio.png','Founders avatar', '360 × 360'],
+  ['founders.jpg','Founders banner', '1500 × 650'],
   ['tcz.svg','TCZ wordmark', 'SVG'],
   ['tcz-mono.svg','TCZ monochrome', 'SVG']
 ];
@@ -120,7 +118,7 @@ const rulings = {
   defuse: ['Rejected', 'Your intention to play the objective exceeds the operational requirements of this squad.'],
   clip: ['Shortlisted', 'Please supply footage of a successful 360. The board will also accept footage of a 180 played twice.'],
   mute: ['Approved', 'Muting three dead teammates demonstrates precisely the level of independent judgement we require.'],
-  save: ['Deferred', 'Your commitment to protecting a 0.63 K/D is admirable. The board is still establishing its strategic value.']
+  save: ['Deferred', 'We received the same explanation from Captain Tug. Please submit a different excuse.']
 };
 function review(event) {
   event.preventDefault();
@@ -149,7 +147,7 @@ const panels = {
     panel('TCZ Radio', `
       <p id="briefing">The board has released the pre-match briefing.</p>
       <section class="radio">
-        <img src="kit/crest.webp" alt="">
+        <img src="kit/trio.png" alt="">
         <div>
           <small id="signal" role="status">Tuning in…</small>
           <h3>TCZ Anthem</h3>
@@ -170,14 +168,15 @@ const panels = {
     });
   },
   kit() {
-    panel('TCZ • Clan Kit', '<img class="crest" src="kit/crest.webp" alt="TCZ knight crest">' +
+    panel('TCZ • Clan Kit', '<img class="crest" src="kit/trio.png" alt="The three TCZ founders">' +
       '<p>Pick a graphic to download.</p>' +
       kit.map(([file, label, size]) => '<a class="row" href="kit/' + file + '" download="TCZ-' + file + '">' +
-        label + '<span>' + size + ' ↓</span></a>').join(''));
+        label + '<span>' + size + ' ↓</span></a>').join('') +
+      [...operators,restDay].map(op => '<a class="row" href="ops/' + op.art + '.webp" download="TCZ-' + op.art + '.webp">' +
+        op.name + (op === restDay ? ' · Rest day' : '') + '<span>WebP ↓</span></a>').join(''));
   },
-  squad() {
-    panel('The Squad', squad.map(([name,bio]) => '<h3>[TCZ] ' + name + '</h3><p>' + bio + '</p>').join('') +
-      '<button class="big gold" data-panel="kit">Get Clan Graphics</button>');
+  founders() {
+    showOperator(savedOperator ?? 1);
   },
   shame() {
     panel('Hall of Shame', shame.map(([rank,name,crime]) =>
@@ -185,8 +184,10 @@ const panels = {
       '<small>Appeals must be submitted via fax.</small>');
   },
   patch() {
-    panel('Patch Notes', '<h3>v1.1.0 • Recruitment open</h3>' +
-      '<p>Added a fourth squad slot. Selection now takes longer than matchmaking.</p>' +
+    panel('Patch Notes', '<h3>v1.2.0 • Founders’ edition</h3>' +
+      '<p>Three founders. Twelve secrets. Still no agreement on what to play.</p>' +
+      '<h3>v1.1.0 • Recruitment open</h3>' +
+      '<p>Opened applications for party members. Selection now takes longer than matchmaking.</p>' +
       '<p>Added a ninth egg. The Selection Board denies all knowledge of it.</p>' +
       '<h3>v1.0.0 • We bought a domain</h3>' +
       '<p>Added a website so the clan finally has something to defend.</p>' +
@@ -197,8 +198,8 @@ const panels = {
   },
   stats() {
     panel('TCZ • Clan Stats', '<p>Verified by a bloke in voice chat.</p>' + rows([
-      ['Squad size','3 / 4'], ['Hardpoint time','00:00'], ['Active brain cells','1 (on loan)'], ['Win rate','Rounding error'], ['Hours in queue','4,206'],
-      ['Shots hit','Both of them'], ['“He’s one!” calls','9,001'], ['Your best reaction',record()],
+      ['Founders','3 / 3'], ['Games agreed on','0'], ['Active brain cells','1 (on loan)'], ['Win rate','Rounding error'], ['Hours in queue','4,206'],
+      ['Games installed','486'], ['“Five more minutes”','9,001'], ['Your best reaction',record()],
       ['Your eggs',found.size + ' / ' + total]
     ]));
   },
@@ -230,6 +231,7 @@ document.addEventListener('click', event => {
 $('#close').onclick = () => dialog.close();
 dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
 dialog.onclose = () => {
+  dialog.classList.remove('selection');
   clearTimeout(roundTimer);
   content.querySelector('audio')?.pause();
   combo = '';
@@ -300,12 +302,9 @@ $('#brand').onclick = () => {
   panels.kit();
   content.querySelector('p').textContent = discover('brand', 'Clan graphics unlocked. Take the lot.');
 };
-const quotes = ['“Can you hear me now?”', '“I said push. Why did you all push?”', '“My mum needs the internet.”'];
-let line = 0;
-$('#knight').onclick = () => discover('knight', quotes[line++ % quotes.length]);
-$('#drink').onclick = () => discover('drink', '+5 stamina. −10 minutes until the next toilet break.');
-$('#sun').onclick = () => {
-  const night = $('.scene').classList.toggle('night');
+$('#lights').onclick = () => {
+  const night = $('main').classList.toggle('night');
+  $('#lights').setAttribute('aria-pressed', night);
   discover('sun', night ? 'Just one more game.' : 'Wait, is that the sun coming up?');
 };
 $('#ping').onclick = () => {

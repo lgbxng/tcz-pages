@@ -47,13 +47,6 @@ nav button:hover,.brand:hover,.life button:hover,#ping:hover {color: var(--yello
 .count {padding: 0 13px; gap: 10px; font-size: 25px; letter-spacing: 1px}
 .count svg {width: 20px}
 main {position: relative; flex: 1; min-height: max(41vw, 490px); overflow: hidden; display: flex; align-items: center; isolation: isolate; }
-.scene {position: absolute; width: 100%; height: 100%; z-index: -1; top: 0; right: 0}
-.landscape {position: absolute; width: 100%; height: 100%}
-.scene::after {content:""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #160f3980, #24133d3b 40%,transparent 57%), linear-gradient(0deg,#0d08284a,transparent 17%)}
-.secret {position: absolute; z-index: 1; border-radius: 50%; min-width: 32px}
-#knight {top: 20%; left: 70%; width: 16%; height: 38%}
-#sun {left: 53.2%; top: 55%; width: 7.6%; height: 13%}
-#drink {left: 86.4%; top: 59.5%; width: 4.2%; height: 12%}
 #sparks {pointer-events: none; position: absolute; inset: 0}
 #sparks i {position: absolute; background: #fff9b8; box-shadow: 0 0 8px 2px #fff3a484; animation: shimmer 4s infinite ease-in-out alternate}
 @keyframes shimmer {from {opacity: .1; transform: translateY(3px)} to {opacity: 1; transform: translateY(-4px)}}
@@ -110,12 +103,9 @@ h2 {font-size: 36px}
 #toast:empty {display: none}
 @media(min-aspect-ratio: 21/10) and (min-width: 900px) {
   main {min-height: 39vw}
-  .scene {height: 48vw; top: 50%; transform: translateY(-50%)}
 }
 @media(max-aspect-ratio: 3/2) and (min-width: 761px) {
-  .scene {width: 100%; height: min(62vw,100%); top: auto; bottom: 0}
   main {background: linear-gradient(#0b114b,#171e61)}
-  .scene {mask-image: linear-gradient(transparent,black 15%)}
   .intro {margin-bottom: min(19vw, max(0px,100vh - 76vw)); width: 51%; margin-left: 2%}
 }
 @media(max-width: 960px) {
@@ -135,8 +125,6 @@ h2 {font-size: 36px}
   .count {font-size: 22px; gap: 6px; padding-inline: 9px}
   #sound {width: 41px}
   main {min-height: clamp(510px, 119vw, 810px); background: linear-gradient(#101357,#362178 39%, #8e3b88 74%); align-items: flex-start}
-  .scene {width: clamp(115%, max(640px, 107vh), 200vw); height: min(60%, 105vw); top: auto; bottom: 0; mask-image: linear-gradient(transparent, black 20%)}
-  .scene::after {background: none}
   .intro {margin: clamp(12px, 10vh - 45px, 9vw) auto 0; width: min(92%, 580px)}
   .intro p {margin: 12px 0 20px; font-size: clamp(18px, 5.3vw, 28px)}
   .big {min-height: 50px; font-size: clamp(21px,5.9vw,30px); padding-inline: .72em; border-width: 3px}
@@ -165,7 +153,6 @@ h1 span::after {transform: scaleX(-1)}
 @media(max-width:760px), (max-aspect-ratio: 1/1) {
   h1 img {width: 66%}
   h1 span {font-size: min(6.6vw, 42px)}
-  .scene {transform: none; min-width: 100%}
 }
 .crest {display: block; margin: 0 auto 15px; width: min(38%, 21vh)}
 a.row:hover, a.row:hover span {color: var(--yellow)}
@@ -174,11 +161,7 @@ a.row:hover, a.row:hover span {color: var(--yellow)}
 .pad button {width: 46px; background: #43366b; border: 2px solid #75619e; font-family: monospace}
 .pad button:hover {color: var(--yellow); background: #503c83}
 #content #combo {text-align: center; margin: 0; font: 16px/1.3 monospace; color: var(--yellow)}
-.night .landscape {filter: brightness(.58) hue-rotate(285deg) saturate(.8)}
 .champion .brand img {filter: sepia(1) saturate(4) drop-shadow(0 0 7px #ffcf4380)}
-@media(min-width: 600px) and (max-width: 760px), (min-width: 761px) and (max-aspect-ratio: 1/1) {
-  .scene {width: clamp(115%, 111vh, 200vw); height: 61%}
-}
 @media(min-width: 1900px) and (min-aspect-ratio: 21/10) {
   main {min-height: 32vw}
   .intro {width: 43%; margin-left: 7%; margin-bottom: 0}
@@ -186,7 +169,6 @@ a.row:hover, a.row:hover span {color: var(--yellow)}
 }
 
 /* Personnel paperwork */
-a.big {display: flex; align-items: center; justify-content: center; text-align: center}
 button.found {width: 100%; justify-content: flex-start}
 button.found:hover {color: var(--yellow)}
 dialog.paper {color-scheme: light; max-width: min(96vw, 610px); color: #14283b}
