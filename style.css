@@ -184,3 +184,48 @@ a.row:hover, a.row:hover span {color: var(--yellow)}
   .intro {width: 43%; margin-left: 7%; margin-bottom: 0}
   .intro p {margin-block: 0.6vw 1.3vw}
 }
+
+/* Personnel paperwork */
+a.big {display: flex; align-items: center; justify-content: center; text-align: center}
+button.found {width: 100%; justify-content: flex-start}
+button.found:hover {color: var(--yellow)}
+dialog.paper {color-scheme: light; max-width: min(96vw, 610px); color: #14283b}
+.paper .window {border: 0; border-radius: 2px; background: #f7f5eb; box-shadow: 0 14px 44px #03010e75}
+.paper .caption {background: #122c43; color: white; padding: 2px 24px; border-bottom: 4px solid #b7975a}
+.paper h2 {font: bold 13px/1.2 Arial,sans-serif; text-transform: uppercase; letter-spacing: .14em; color: inherit}
+.paper #content {font: 15px/1.4 Arial,sans-serif; padding: clamp(16px,4vw,36px); padding-top: 20px}
+.paper :focus-visible {outline: 2px solid #2567ab; outline-offset: 2px}
+.paper #close:focus-visible {outline-color: white}
+.letterhead {display: flex; align-items: center; gap: 12px; padding-bottom: 13px; border-bottom: 3px double #152e44}
+.letterhead img {width: 57px; filter: grayscale(1) contrast(1.3)}
+.letterhead strong {font: bold 29px/1 Georgia,serif; letter-spacing: .06em}
+.letterhead small,.decision small {display: block; font: bold 11px/1.35 monospace; text-transform: uppercase; letter-spacing: .06em}
+.letterhead > small {margin-left: auto; text-align: right}
+.paper h3 {margin: 18px 0 4px; font: bold clamp(25px,4vw,32px)/1.08 Georgia,serif; color: inherit}
+.paper #content p {color: #35485a; margin: 0 0 16px}
+.paper #enlist > p {font-size: 14px}
+.paper label {display: block; margin: 14px 0; font-weight: bold; font-size: 14px}
+.paper input[type=text],.paper select {
+  display: block; width: 100%; margin-top: 6px; min-height: 43px; padding: 8px;
+  background: #fffefa; color: #14283b; border: 1px solid #89939a; border-radius: 2px;
+  font: 16px Arial,sans-serif;
+}
+.paper label.pledge {display: flex; gap: 10px; align-items: flex-start; font-weight: normal; margin: 18px 0}
+.pledge input {accent-color: #14283b; width: 18px; height: 18px; margin: 0; flex: none}
+.official {background: #122c43; color: white; font: bold 14px Arial,sans-serif; width: 100%; min-height: 48px; letter-spacing: .03em}
+.official:hover {background: #274c6c}
+.notice {display: block; color: #4a5766; font-size: 12px; text-align: center; margin-top: 9px}
+.decision {margin: 26px 0; display: flow-root; overflow-wrap: anywhere}
+.decision h3 {margin: 0 0 22px}
+#stamp {float: right; border: 4px double currentColor; padding: 5px 10px; transform: rotate(-8deg); color: #99282a; font: bold clamp(16px, 3.8vw, 22px)/1 monospace; text-transform: uppercase; letter-spacing: .05em; margin: 4px 3px 14px 12px}
+#stamp.approved {color: #165440}
+#stamp:hover {transform: rotate(-4deg); background: #fff}
+.signature {font: italic 27px/1.4 Georgia,serif}
+@media(max-width: 470px) {
+  .letterhead img {width: 42px}
+  .letterhead {gap: 7px}
+  .letterhead small {font-size: 10px; letter-spacing: 0}
+  .paper .caption {padding-inline: 16px}
+  .paper select {white-space: normal}
+  #stamp {float: none; margin: 0 0 23px}
+}

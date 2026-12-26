@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#110f28">
-  <title>TCZ • Multiplayer Gaming Clan</title>
-  <meta name="description" content="TCZ. A multiplayer gaming clan with one shared brain cell. Meet the squad, test your reaction time and find the eight hidden eggs.">
+  <title>TCZ • Call of Duty Clan</title>
+  <meta name="description" content="TCZ. A Call of Duty clan with one shared brain cell. Meet the squad, test your reaction time and find the nine hidden eggs.">
   <meta property="og:image" content="https://raw.githubusercontent.com/lgbxng/tcz-pages/main/kit/banner.jpg">
-  <meta property="og:title" content="TCZ • Multiplayer Gaming Clan">
-  <meta property="og:description" content="One shared brain cell. Eight hidden eggs. Think you’re fast enough for TCZ tryouts?">
+  <meta property="og:title" content="TCZ • Call of Duty Clan">
+  <meta property="og:description" content="One shared brain cell. Nine hidden eggs. Think you’re fast enough for TCZ tryouts?">
   <link rel="icon" href="kit/avatar.png">
   <link rel="preload" href="jersey-10.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="lobby.webp" as="image">
@@ -39,12 +39,12 @@
       <nav aria-label="Clan">
         <a href="index.html" aria-current="page">Lobby</a>
         <button data-panel="squad">Squad</button>
+        <button data-panel="stats">Clan Stats</button>
         <button data-panel="shame">Hall of Shame</button>
-        <button data-panel="patch">Patch Notes</button>
       </nav>
       <div class="tools">
         <button id="sound" aria-label="Sound effects" title="Toggle sound effects" aria-pressed="false"><svg aria-hidden="true"><use href="#audio"/></svg></button>
-        <button class="count" data-panel="eggs" aria-label="Easter egg collection"><svg aria-hidden="true"><use href="#egg"/></svg><span id="score">0/8</span></button>
+        <button class="count" data-panel="eggs" aria-label="Easter egg collection"><svg aria-hidden="true"><use href="#egg"/></svg><span id="score">0/9</span></button>
       </div>
     </div>
   </header>
@@ -57,14 +57,14 @@
       <div id="sparks" aria-hidden="true"></div>
     </div>
     <section class="intro">
-      <h1><img src="kit/tcz.svg" alt="TCZ"><span>Multiplayer Clan</span></h1>
+      <h1><img src="kit/tcz.svg" alt="TCZ"><span>Call of Duty Clan</span></h1>
       <p>One brain cell. Shared across the squad.</p>
       <div class="actions">
-        <button class="big gold" data-panel="game">
-          <svg aria-hidden="true" viewBox="0 0 16 18"><path fill="currentColor" d="M1 0h3v2h3v2h3v2h3v2h3v2h-3v2h-3v2H7v2H4v2H1z"/></svg>Ready Up
+        <button class="big gold" data-panel="apply">
+          <svg aria-hidden="true" viewBox="0 0 16 18"><path fill="currentColor" fill-rule="evenodd" d="M1 2h3V0h8v2h3v16H1zM6 2v2h4V2zM4 7v2h8V7zm0 4v2h6v-2z"/></svg>Apply to Join
         </button>
-        <button class="big" data-panel="stats">
-          <svg aria-hidden="true" viewBox="0 0 20 18"><path fill="currentColor" d="M0 9h5v9H0zM7 0h5v18H7zm7 5h5v13h-5z"/></svg>Clan Stats
+        <button class="big" data-panel="game">
+          <svg aria-hidden="true" viewBox="0 0 16 18"><path fill="currentColor" d="M1 0h3v2h3v2h3v2h3v2h3v2h-3v2h-3v2H7v2H4v2H1z"/></svg>Ready Up
         </button>
       </div>
     </section>
@@ -76,11 +76,67 @@
         <button id="ping"><svg viewBox="0 0 19 15" aria-hidden="true"><path fill="#65eaa1" d="M0 11h3v4H0zm5-4h3v8H5zm5-3h3v11h-3zm5-4h3v15h-3z"/></svg><span>69 ms</span></button>
       </div>
       <div class="life">
-        <button data-panel="patch">v1.0.0</button>
+        <button data-panel="patch">Patch Notes</button>
         <button id="health" aria-label="Three lives"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></button>
       </div>
     </div>
   </footer>
+  <template id="application">
+    <form id="enlist" autocomplete="off">
+      <div class="letterhead">
+        <img src="kit/crest.webp" alt="">
+        <div><strong>TCZ</strong><small>Personnel Directorate</small></div>
+        <small>Form 04-B<br>Rev. 02</small>
+      </div>
+      <h3>Application for enlistment</h3>
+      <p>One vacancy · Call of Duty · Fourth squad member</p>
+      <label>01 &nbsp; Operator callsign
+        <input id="callsign" type="text" maxlength="24" required pattern=".*\S.*" placeholder="In-game alias only">
+      </label>
+      <label>02 &nbsp; Preferred assignment
+        <select id="assignment" required>
+          <option value="">Select a position</option>
+          <option value="entry">First through the door</option>
+          <option value="support">Objective support</option>
+          <option value="corner">Long-term corner security</option>
+          <option value="comms">Voice chat quality assurance</option>
+        </select>
+      </label>
+      <label>03 &nbsp; You are the last alive in Search &amp; Destroy. The bomb is planted. What is your first action?
+        <select id="response" required>
+          <option value="">Select a response</option>
+          <option value="defuse">Clear the site and defuse</option>
+          <option value="clip">Attempt a 360 for the final killcam</option>
+          <option value="mute">Mute the three deceased advisers</option>
+          <option value="save">Protect my K/D until the timer expires</option>
+        </select>
+      </label>
+      <label class="pledge"><input type="checkbox" required>
+        I understand that “he’s one shot” constitutes a formal statement of fact.
+      </label>
+      <button class="official" type="submit">Submit for review</button>
+      <small class="notice">Mock application. Your answers stay on this screen and are never sent or saved.</small>
+    </form>
+  </template>
+  <template id="ruling">
+    <div class="letterhead">
+      <img src="kit/crest.webp" alt="">
+      <div><strong>TCZ</strong><small>Personnel Directorate</small></div>
+      <small>Ref. 04-B<br>Final notice</small>
+    </div>
+    <div class="decision">
+      <button id="stamp" type="button" aria-label="Inspect decision stamp"></button>
+      <h3>Notice of decision</h3>
+      <p>Dear <strong id="alias"></strong>,</p>
+      <p id="verdict"></p>
+      <p id="reason"></p>
+      <p>The board reached its decision by a vote of two to zero. Captain Tug was still connecting.</p>
+      <div class="signature">Anne Flank</div>
+      <small>Chair, TCZ Selection Board</small>
+    </div>
+    <button class="official" data-panel="apply">File a fresh application</button>
+    <small class="notice">Case closed. No personal data retained.</small>
+  </template>
   <dialog aria-labelledby="heading">
     <div class="window">
       <div class="caption"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div>

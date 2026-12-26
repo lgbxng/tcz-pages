@@ -4,18 +4,15 @@ const $ = selector => document.querySelector(selector);
 const dialog = $('dialog');
 const content = $('#content');
 
-// Fictional handles and the clan's proudest moments. Edit these together.
 const squad = [
-  ['Sir Lagsalot', 'Plays three seconds in the future. Still misses.'],
-  ['Microwave', 'Has a mechanical keyboard and a family of six on open mic.'],
-  ['DadBod420', 'Calls everyone “one shot” including the tank.'],
-  ['AFKathy', 'Went to put the kettle on in March.'],
-  ['FriendlyFire', 'The reason we turned it off.']
+  ['Camping is skill', 'Holds the same angle for six rounds. Has applied to the council for a parking permit.'],
+  ['Anne Flank', 'Takes the scenic route to B. Occasionally arrives during the same match.'],
+  ['Captain Tug', 'Party leader. Insists everyone ready up, then spends eleven minutes tuning a foregrip.']
 ];
 const shame = [
-  ['01', 'FriendlyFire', 'Wiped the squad during the tutorial.'],
-  ['02', 'Sir Lagsalot', 'Lost a 1v1 to a disconnected player.'],
-  ['03', 'Microwave', 'Gave a 14-minute pep talk on mute.']
+  ['01', squad[0][0], 'Finished a game of Hardpoint with 42 kills and zero seconds on the point. Requested a medal.'],
+  ['02', squad[1][0], 'Got behind the entire enemy team. They had already switched spawns.'],
+  ['03', squad[2][0], 'Called in a UAV to find the last man. It was a private match. He was alone.']
 ];
 const eggs = {
   knight: ['Sir Mute', 'The knight is trying to say something.'],
@@ -25,6 +22,7 @@ const eggs = {
   ping: ['Lag switch', 'Double-check your ping.'],
   health: ['Respawn pending', 'Run out of lives.'],
   falseStart: ['Premature celebration', 'Ready up. Ignore the instructions.'],
+  anthem: ['TCZ Radio', 'Inspect the stamp on your application decision.'],
   code: ['Cheat detected', 'Try the classic cheat code on the pad below.']
 };
 const total = Object.keys(eggs).length;
@@ -86,13 +84,14 @@ function discover(id, message) {
     score();
   }
   beep(fresh ? 540 : 280, fresh ? 1350 : 140);
-  const title = found.size === total && fresh ? '8/8 • Golden controller unlocked!' : eggs[id][0];
+  const title = found.size === total && fresh ? total + '/' + total + ' • Golden controller unlocked!' : eggs[id][0];
   const text = fresh ? title + ' — ' + message : message;
   if (!dialog.open) notify(text);
   return text;
 }
 
-function panel(title, html) {
+function panel(title, html, official = false) {
+  dialog.classList.toggle('paper', official);
   $('#toast').textContent = '';
   $('#heading').textContent = title;
   content.innerHTML = html;
@@ -110,7 +109,47 @@ const kit = [
   ['tcz.svg','TCZ wordmark', 'SVG'],
   ['tcz-mono.svg','TCZ monochrome', 'SVG']
 ];
+// Only fixed copy goes into templates. The applicant’s alias is always plain text.
+const assignments = {
+  entry: 'The door has been reassigned to you. Captain Tug will provide cover from the loadout menu.',
+  support: 'You are responsible for capturing B. An induction will be arranged once we establish where it is.',
+  corner: 'Your request for a corner conflicts with an existing tenancy held by Camping is skill. You have been allocated the stairs.',
+  comms: 'Your duties include identifying whose smoke alarm has been beeping since February.'
+};
+const rulings = {
+  defuse: ['Rejected', 'Your intention to play the objective exceeds the operational requirements of this squad.'],
+  clip: ['Shortlisted', 'Please supply footage of a successful 360. The board will also accept footage of a 180 played twice.'],
+  mute: ['Approved', 'Muting three dead teammates demonstrates precisely the level of independent judgement we require.'],
+  save: ['Deferred', 'Your commitment to protecting a 0.63 K/D is admirable. The board is still establishing its strategic value.']
+};
+function review(event) {
+  event.preventDefault();
+  const alias = $('#callsign').value.trim();
+  const [stamp, verdict] = rulings[$('#response').value];
+  const assignment = assignments[$('#assignment').value];
+  panel('Selection Board', $('#ruling').innerHTML, true);
+  $('#alias').textContent = alias;
+  $('#stamp').textContent = stamp;
+  $('#stamp').classList.toggle('approved', stamp === 'Approved');
+  $('#stamp').setAttribute('aria-label', stamp + ' · Inspect decision stamp');
+  $('#verdict').textContent = verdict;
+  $('#reason').textContent = (stamp === 'Approved' ? '' : 'Should your appointment proceed, please note the following. ') + assignment;
+  $('#stamp').onclick = () => {
+    const message = discover('anthem', 'The board has released the pre-match briefing.');
+    panels.anthem();
+    $('#briefing').textContent = message;
+  };
+}
 const panels = {
+  apply() {
+    panel('Recruitment Office', $('#application').innerHTML, true);
+    $('#enlist').onsubmit = review;
+  },
+  anthem() {
+    panel('TCZ Radio', '<p id="briefing">The board has released the pre-match briefing.</p>' +
+      '<p>Headphones recommended. Captain Tug has been asked to stop singing over it.</p>' +
+      '<a class="big gold" href="https://www.youtube.com/watch?v=j0lN0w5HVT8" target="_blank" rel="noopener noreferrer">Open anthem on YouTube ↗</a>');
+  },
   kit() {
     panel('TCZ • Clan Kit', '<img class="crest" src="kit/crest.webp" alt="TCZ knight crest">' +
       '<p>Pick a graphic to download.</p>' +
@@ -127,7 +166,10 @@ const panels = {
       '<small>Appeals must be submitted via fax.</small>');
   },
   patch() {
-    panel('Patch Notes', '<h3>v1.0.0 • We bought a domain</h3>' +
+    panel('Patch Notes', '<h3>v1.1.0 • Recruitment open</h3>' +
+      '<p>Added a fourth squad slot. Selection now takes longer than matchmaking.</p>' +
+      '<p>Added a ninth egg. The Selection Board denies all knowledge of it.</p>' +
+      '<h3>v1.0.0 • We bought a domain</h3>' +
       '<p>Added a website so the clan finally has something to defend.</p>' +
       '<p>Reduced the cost of joining TCZ to one functioning microphone. Requirement waived on appeal.</p>' +
       '<p>Hid eight eggs in the lobby. Management has already forgotten where.</p>' +
@@ -136,13 +178,15 @@ const panels = {
   },
   stats() {
     panel('TCZ • Clan Stats', '<p>Verified by a bloke in voice chat.</p>' + rows([
-      ['Active brain cells','1 (on loan)'], ['Win rate','Rounding error'], ['Hours in queue','4,206'],
+      ['Squad size','3 / 4'], ['Hardpoint time','00:00'], ['Active brain cells','1 (on loan)'], ['Win rate','Rounding error'], ['Hours in queue','4,206'],
       ['Shots hit','Both of them'], ['“He’s one!” calls','9,001'], ['Your best reaction',record()],
       ['Your eggs',found.size + ' / ' + total]
     ]));
   },
   eggs() {
     panel('Easter Eggs • ' + found.size + '/' + total, Object.entries(eggs).map(([id,[name,hint]]) =>
+      id === 'anthem' && found.has(id) ?
+        '<button class="row found" data-panel="anthem"><svg aria-hidden="true"><use href="#egg"/></svg>TCZ Radio · Open briefing</button>' :
       '<div class="row ' + (found.has(id) ? 'found' : 'locked') + '"><svg aria-hidden="true"><use href="#egg"/></svg>' +
       (found.has(id) ? name : hint) + '</div>').join('') +
       '<div class="pad">' + ['↑','↓','←','→','B','A'].map(key =>
