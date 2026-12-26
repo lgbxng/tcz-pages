@@ -146,9 +146,28 @@ const panels = {
     $('#enlist').onsubmit = review;
   },
   anthem() {
-    panel('TCZ Radio', '<p id="briefing">The board has released the pre-match briefing.</p>' +
-      '<p>Headphones recommended. Captain Tug has been asked to stop singing over it.</p>' +
-      '<a class="big gold" href="https://www.youtube.com/watch?v=j0lN0w5HVT8" target="_blank" rel="noopener noreferrer">Open anthem on YouTube ↗</a>');
+    panel('TCZ Radio', `
+      <p id="briefing">The board has released the pre-match briefing.</p>
+      <section class="radio">
+        <img src="kit/crest.webp" alt="">
+        <div>
+          <small id="signal" role="status">Tuning in…</small>
+          <h3>TCZ Anthem</h3>
+        </div>
+        <audio controls aria-label="TCZ Anthem" preload="none" src="anthem.mp3"></audio>
+      </section>
+      <small>Headphones recommended. Captain Tug has been asked to stop singing over it.</small>
+    `);
+    const track = $('.radio audio');
+    const signal = $('#signal');
+    track.volume = 0.35;
+    track.onplaying = () => { signal.textContent = 'On air'; };
+    track.onpause = () => { signal.textContent = track.ended ? 'Over and out' : 'Paused'; };
+    track.onwaiting = () => { signal.textContent = 'Tuning in…'; };
+    track.onerror = () => { signal.textContent = 'Signal lost. Reopen TCZ Radio to retry.'; };
+    track.play().catch(() => {
+      if (!track.error) signal.textContent = 'Press play to tune in';
+    });
   },
   kit() {
     panel('TCZ • Clan Kit', '<img class="crest" src="kit/crest.webp" alt="TCZ knight crest">' +
@@ -186,7 +205,7 @@ const panels = {
   eggs() {
     panel('Easter Eggs • ' + found.size + '/' + total, Object.entries(eggs).map(([id,[name,hint]]) =>
       id === 'anthem' && found.has(id) ?
-        '<button class="row found" data-panel="anthem"><svg aria-hidden="true"><use href="#egg"/></svg>TCZ Radio · Open briefing</button>' :
+        '<button class="row found" data-panel="anthem"><svg aria-hidden="true"><use href="#egg"/></svg>TCZ Radio · Play anthem</button>' :
       '<div class="row ' + (found.has(id) ? 'found' : 'locked') + '"><svg aria-hidden="true"><use href="#egg"/></svg>' +
       (found.has(id) ? name : hint) + '</div>').join('') +
       '<div class="pad">' + ['↑','↓','←','→','B','A'].map(key =>
@@ -212,6 +231,7 @@ $('#close').onclick = () => dialog.close();
 dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
 dialog.onclose = () => {
   clearTimeout(roundTimer);
+  content.querySelector('audio')?.pause();
   combo = '';
   content.replaceChildren();
 };
