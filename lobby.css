@@ -220,4 +220,9 @@ dialog.paper {color-scheme: light; max-width: min(96vw, 610px); color: #14283b}
 .radio img {width: 100%}
 .radio h3 {font-size: clamp(26px, 7vw, 36px)}
 #signal {display: block; color: var(--mint); text-transform: uppercase; letter-spacing: .06em; font-size: 18px}
-.radio audio {grid-column: 1 / -1; width: 100%; min-width: 0}
+.row #signal {margin-left: auto}
+#content audio {display: block; grid-column: 1 / -1; width: 100%; min-width: 0}
+@media (max-height: 680px) {
+  #content .game {height: 15svh}
+  #result {margin-top: 6px}
+}

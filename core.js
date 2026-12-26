@@ -138,6 +138,20 @@ function review(event) {
     $('#briefing').textContent = message;
   };
 }
+const anthemControls = '<audio controls aria-label="TCZ Anthem" preload="none" src="anthem.mp3"></audio>';
+function playAnthem() {
+  const track = content.querySelector('audio');
+  const signal = $('#signal');
+  track.volume = 0.35;
+  track.onplaying = () => { signal.textContent = 'On air'; };
+  track.onpause = () => { signal.textContent = track.ended ? 'Over and out' : 'Paused'; };
+  track.onwaiting = () => { signal.textContent = 'Tuning in…'; };
+  track.onerror = () => { signal.textContent = 'Signal lost. Reopen to retry.'; };
+  track.play().catch(() => {
+    if (!track.error) signal.textContent = 'Press play to tune in';
+  });
+}
+
 const panels = {
   apply() {
     panel('Recruitment Office', $('#application').innerHTML, true);
@@ -152,20 +166,11 @@ const panels = {
           <small id="signal" role="status">Tuning in…</small>
           <h3>TCZ Anthem</h3>
         </div>
-        <audio controls aria-label="TCZ Anthem" preload="none" src="anthem.mp3"></audio>
+        ${anthemControls}
       </section>
       <small>Headphones recommended. Captain Tug has been asked to stop singing over it.</small>
     `);
-    const track = $('.radio audio');
-    const signal = $('#signal');
-    track.volume = 0.35;
-    track.onplaying = () => { signal.textContent = 'On air'; };
-    track.onpause = () => { signal.textContent = track.ended ? 'Over and out' : 'Paused'; };
-    track.onwaiting = () => { signal.textContent = 'Tuning in…'; };
-    track.onerror = () => { signal.textContent = 'Signal lost. Reopen TCZ Radio to retry.'; };
-    track.play().catch(() => {
-      if (!track.error) signal.textContent = 'Press play to tune in';
-    });
+    playAnthem();
   },
   kit() {
     panel('TCZ • Clan Kit', '<img class="crest" src="kit/trio.png" alt="The three TCZ founders">' +
@@ -184,7 +189,9 @@ const panels = {
       '<small>Appeals must be submitted via fax.</small>');
   },
   patch() {
-    panel('Patch Notes', '<h3>v1.2.0 • Founders’ edition</h3>' +
+    panel('Patch Notes', '<h3>v1.3.0 • Cameras off</h3>' +
+      '<p>All three founders have gone undercover. Ready Up now plays the anthem. Tug is still trying to drink through the mask.</p>' +
+      '<h3>v1.2.0 • Founders’ edition</h3>' +
       '<p>Three founders. Twelve secrets. Still no agreement on what to play.</p>' +
       '<h3>v1.1.0 • Recruitment open</h3>' +
       '<p>Opened applications for party members. Selection now takes longer than matchmaking.</p>' +
@@ -214,9 +221,12 @@ const panels = {
       '<p id="combo" role="status">' + (found.size === total ? 'You found them all. The golden controller is yours.' : '↑ ↑ ↓ ↓ ← → ← → B A') + '</p>');
   },
   game() {
-    panel('Ready Up', '<p>TCZ tryouts. Tap the button when it turns green. You can also use Space.</p>' +
+    panel('Ready Up', '<p>When it turns green, tap or press Space.</p>' +
       '<button class="game big gold">Start Round</button><div class="row">Personal best<span id="best">' +
-      record() + '</span></div><div id="result" role="status"></div>');
+      record() + '</span></div><div id="result" role="status"></div>' +
+      '<div class="row">TCZ Anthem<small id="signal" role="status">Tuning in…</small></div>' +
+      anthemControls);
+    playAnthem();
     $('.game').onclick = play;
     $('.game').focus();
   }
@@ -288,7 +298,7 @@ function input(key) {
 content.addEventListener('click', e => { if (e.target.dataset.key) input(e.target.dataset.key); });
 document.addEventListener('keydown', e => {
   if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
-  if ($('.game') && e.code === 'Space') {
+  if ($('.game') && e.code === 'Space' && !e.target.closest('audio')) {
     e.preventDefault();
     play();
     return;

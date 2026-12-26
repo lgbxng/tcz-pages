@@ -17,7 +17,7 @@ const operators = [
   },
   {
     name: 'Anne Flank', art: 'anne', role: 'Explosive hospitality', color: '#ffac59',
-    bio: 'Delighted to be here. Usually turns up when you need backup. Occasionally turns up at a different pub with a JOKR and a new sworn enemy.',
+    bio: 'Delighted to be here. He usually turns up when you need backup. Occasionally he turns up at a different pub with a JOKR and a new sworn enemy.',
     stats: [['Team spirit', 10], ['Sense of direction', 2], ['Willingness to scrap', 10]],
     loadout: 'RPG + a pint of lager', skill: 'Take it outside',
     lines: ['Who ordered a round? I brought rockets.', 'I’ve got your back! Which building are you in?', 'Did that man just look at our squad?', 'One pint. One fight. Home by ten.']
