@@ -53,23 +53,28 @@ let speakerIndex = 1;
 const quoteIndex = [0,0,0];
 let reaction;
 let currentPose;
-function react(i) {
+function resetPose() {
   clearTimeout(reaction);
-  currentPose?.restore();
+  // A pending alternate still belongs to its detached wrapper.
+  if (currentPose?.special.isConnected) currentPose.special.replaceWith(currentPose.base);
+  currentPose = null;
+}
+function react(i) {
+  resetPose();
+  if (reducedMotion.matches || quoteIndex[i] < 2) return;
   const base = fighters[i].querySelector('.portrait');
   const op = profile(i);
-  if (reducedMotion.matches || quoteIndex[i] < 2) return;
   const wrapper = document.createElement('span');
   wrapper.innerHTML = artwork(op.art,true);
   const special = wrapper.firstElementChild;
-  const pose = {restore: () => special.replaceWith(base)};
+  const pose = {base, special};
   currentPose = pose;
   reaction = setTimeout(async () => {
     try {
       await special.querySelector('img').decode();
       if (currentPose !== pose || !base.isConnected || dialog.open || reducedMotion.matches) return;
       base.replaceWith(special);
-      reaction = setTimeout(pose.restore, 2100);
+      reaction = setTimeout(resetPose, 2100);
     } catch { /* Leave the base pose in place if the alternate fails to load. */ }
   }, 180);
 }
