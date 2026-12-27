@@ -9,7 +9,7 @@ const operators = [
     lines: ['One warm-up game. Then I’m off to the gym.', 'I’m playing for fun. Stop checking my K/D.', 'Nobody move. This counts as a set.']
   },
   {
-    name: 'Captain Tug', art: 'tug', role: 'Acting regional commander', color: '#79cbff',
+    name: 'Private Tug', art: 'tug', role: 'Acting regional commander', color: '#79cbff',
     bio: 'Wants to be party leader. Needs his lumbar cushion. Has serious concerns about the new font on the scoreboard.',
     stats: [['Leadership ambition', 10], ['Constructive criticism', 2], ['Tolerance for change', 0]],
     loadout: 'Flat white + clipboard', skill: 'Propose a change',
@@ -96,10 +96,10 @@ setInterval(() => {
 }, 6300);
 
 const games = [
-  ['Co-op horror', 'Captain Tug has requested a risk assessment.'],
+  ['Co-op horror', 'Private Tug has requested a risk assessment.'],
   ['Kart racing', 'Anne has challenged the safety car to a fight.'],
   ['Survival crafting', 'Camping is skill built a gym. We still have no roof.'],
-  ['A farming sim', 'Captain Tug wants quarterly yield forecasts.'],
+  ['A farming sim', 'Private Tug wants quarterly yield forecasts.'],
   ['Anything with teams', 'Anne has joined the other one.'],
   ['A fighting game', 'Camping is skill is doing the inputs in real life.'],
   ['A cosy fishing game', 'Anne has equipped the RPG.']
@@ -245,7 +245,7 @@ function renderProfile() {
 // A triggered pose, one-shot pixel burst and a different incident report per tap.
 const moves = {
   camp: ['PERSONAL BEST', 'Bench pressed a teammate. Revive unsuccessful.', 'New PR. Still refuses to carry the bomb.', 'Five sets of ten. All ten were excuses.'],
-  holiday: ['DUCK DAY', 'The duck just outscored Captain Tug.', 'New personal best. One length of the paddling pool.', 'Duck promoted. Captain Tug has filed an appeal.'],
+  holiday: ['DUCK DAY', 'The duck just outscored Private Tug.', 'New personal best. One length of the paddling pool.', 'Duck promoted. Private Tug has filed an appeal.'],
   tug: ['CHANGE DENIED', 'This could have been an email.', 'Motion to replace my chair rejected. Unanimously. By me.', 'I’ve promoted myself pending an independent review by myself.'],
   anne: ['ROUND TWO', 'That’s the third pub this week.', 'I said I’d buy a round. I didn’t say what calibre.', 'The bouncer has requested a ceasefire.']
 };

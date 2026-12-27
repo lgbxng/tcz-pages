@@ -5,7 +5,7 @@ const dialog = $('dialog');
 const content = $('#content');
 
 const shame = [
-  ['01', 'Captain Tug', 'Paused a private match to deliver feedback on the way Anne said “left”.'],
+  ['01', 'Private Tug', 'Paused a private match to deliver feedback on the way Anne said “left”.'],
   ['02', 'Anne Flank', 'Challenged a bloke to a 1v1. He was on our team. We lost him to another clan.'],
   ['03', 'Camping is skill', 'Went 41–2 on Monday. Spent Tuesday to Saturday trying to land a quad bike on a roof.']
 ];
@@ -18,7 +18,7 @@ const eggs = {
   health: ['Respawn pending', 'Run out of lives.'],
   falseStart: ['Premature celebration', 'Ready up. Ignore the instructions.'],
   anthem: ['TCZ Radio', 'Inspect the stamp on your application decision.'],
-  board: ['Hostile takeover', 'Suggest a change to the Captain.'],
+  board: ['Hostile takeover', 'Suggest a change to Private Tug.'],
   brawl: ['Barred for life', 'Let Anne settle the matter outside.'],
   duck: ['Rest day', 'Find the duck and put it to work.'],
   code: ['Cheat detected', 'Try the classic cheat code on the pad below.']
@@ -109,7 +109,7 @@ const kit = [
 ];
 // Only fixed copy goes into templates. The applicant’s alias is always plain text.
 const assignments = {
-  entry: 'The door has been reassigned to you. Captain Tug will provide cover from the loadout menu.',
+  entry: 'The door has been reassigned to you. Private Tug will provide cover from the loadout menu.',
   support: 'You are responsible for capturing B. An induction will be arranged once we establish where it is.',
   corner: 'Your request for a corner conflicts with an existing tenancy held by Camping is skill. You have been allocated the stairs.',
   comms: 'Your duties include identifying whose smoke alarm has been beeping since February.'
@@ -118,7 +118,7 @@ const rulings = {
   defuse: ['Rejected', 'Your intention to play the objective exceeds the operational requirements of this squad.'],
   clip: ['Shortlisted', 'Please supply footage of a successful 360. The board will also accept footage of a 180 played twice.'],
   mute: ['Approved', 'Muting three dead teammates demonstrates precisely the level of independent judgement we require.'],
-  save: ['Deferred', 'We received the same explanation from Captain Tug. Please submit a different excuse.']
+  save: ['Deferred', 'We received the same explanation from Private Tug. Please submit a different excuse.']
 };
 function review(event) {
   event.preventDefault();
@@ -168,7 +168,7 @@ const panels = {
         </div>
         ${anthemControls}
       </section>
-      <small>Headphones recommended. Captain Tug has been asked to stop singing over it.</small>
+      <small>Headphones recommended. Private Tug has been asked to stop singing over it.</small>
     `);
     playAnthem();
   },
